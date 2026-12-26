@@ -103,7 +103,8 @@ const texts = {
   gallery:['Nos souvenirs','Our memories'],
   collages:['Collages','Collages'], photos:['Photos','Photos'],
   favorites:['Favoris','Favorites'], slideshow:['Diaporama','Slideshow'],
-  size:['40 photos et 12 collages • ZIP, 54 Mo','40 photos and 12 collages • ZIP, 54 MB'],
+  size:['40 photos, 12 collages et 6 films • ZIP, 99 Mo','40 photos, 12 collages and 6 films • ZIP, 99 MB'],
+  imagesOnly:['Photos et collages uniquement • 54 Mo','Photos and collages only • 54 MB'],
   replay:videos.message, sign:['Famille Nandjou','Famille Nandjou'],
   share:['Partager l’album','Share album'],up:['Haut de page','Back to top'],
   download:['Télécharger','Download'],
@@ -124,6 +125,7 @@ function translate(){
   title($('#lang'),t('English','Français'));
   title($('#motion'),t('Neige animée','Falling snow'));
   title($('#show'),tx('slideshow'));
+  for(const link of $$('[data-bundle]')) link.title=tx('size');
   for(const el of [$('#exit'),$('#dismiss'),$('#close-film')]) title(el,t('Fermer','Close'));
   for(const el of $$('[data-step]')) title(el,el.dataset.step==='1'?t('Suivante','Next'):t('Précédente','Previous'));
   for(const el of $$('[data-cover]')) title(el,alt(el.dataset.cover));
@@ -258,7 +260,7 @@ function backToParent(){
   slide(); deck=parent.deck;pos=parent.pos;parent=null;draw();
 }
 function openViewer(list,k,run=false) {
-  if(!list.length||film.open)return;
+  if(!list.length||film.open||viewer.open)return;
   deck=list.slice();pos=Math.max(0,deck.indexOf(k));parent=null;
   viewer.showModal();draw();slide(run);
 }
